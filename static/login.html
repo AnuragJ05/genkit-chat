@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login / Register - Go GenKit Chat</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    #box { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); width: 300px; }
+    input { width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc; }
+    button { width: 100%; padding: 10px; border: none; background: #007bff; color: white; border-radius: 6px; cursor: pointer; margin-top:5px; }
+    button:hover { background: #0056b3; }
+    #error { color: red; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div id="box">
+    <h2>🔐 Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <button onclick="register()">Register</button>
+    <div id="error"></div>
+  </div>
+
+<script>
+async function login() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const res = await fetch("/login", { method: "POST", headers: { "Content-Type":"application/json" }, body: JSON.stringify({username, password}) });
+    if(res.ok){
+        const data = await res.json();
+        localStorage.setItem("sessionId", data.session_id);
+        window.location.href="/ui/index.html";
+    } else {
+        document.getElementById("error").innerText="Invalid credentials";
+    }
+}
+
+async function register() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const res = await fetch("/register", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({username, password}) });
+    if(res.ok){
+        alert("User registered! Please login.");
+    } else {
+        document.getElementById("error").innerText="Username already exists";
+    }
+}
+</script>
+</body>
+</html>
